@@ -32,6 +32,29 @@
 
 ---
 
+## 🎖️ DARAJA VA XP TIZIMI (Gamification Ranks)
+
+DevOps amaliy mashg'ulotlari, nosozliklarni bartaraf etish (`devops sim`) va testlar (`devops quiz`) orqali to'planadigan tajriba ballari (XP) va unvonlar zinapoyasi:
+
+| XP Chegarasi | Daraja (Rank) | Bosqich Fokusi & Imkoniyatlari |
+|:---|:---|:---|
+| **0 XP** | 🐧 **Tux Cadet** | Boshlang'ich qadamlar, Linux va tizim asoslari |
+| **600 XP** | 🔧 **Shell Apprentice** | Terminal navigatsiyasi, ruxsatlar, bash va skriptlar |
+| **1400 XP** | 📦 **Container Wrangler** | Docker, Dockerfile, konteynerlar va tarmoq |
+| **2200 XP** | 🚀 **Pipeline Pilot** | CI/CD (GitHub Actions), avtomatlashtirish, deploy |
+| **3200 XP** | ☸️ **Cluster Captain** | Kubernetes (Pod, Deployment, Service) va Cloud |
+| **4200 XP** | 🏗️ **Infra Architect** | Terraform (IaC), AWS Cloud arxitekturasi |
+| **5200 XP** | 📡 **Observability Oracle** | Monitoring, Logging, Prometheus, Grafana |
+| **6000+ XP** | 🎖️ **Junior DevOps Engineer** | To'liq sertifikatlangan mustaqil muhandis darajasi |
+
+> **⭐ XP Ballari qanday yig'iladi?**
+> * 🧠 **Quiz / Drill savollari (`devops quiz`):** Har bir to'g'ri javob uchun `+2 XP`
+> * 🚑 **Tizimdagi insidentlarni tuzatish (`devops sim`):** Har bir muvaffaqiyatli yechim uchun `+25 dan +50 XP`
+> * 🛠️ **Laboratoriya topshiriqlari (`devops verify`):** Har bir tasdiqlangan amaliy topshiriq uchun `+10 dan +100 XP`
+> * 📊 **Holatni tekshirish:** Terminalda `devops rank` buyrug'i orqali joriy XP, yutuqlar (badges) va progress ko'riladi.
+
+---
+
 ## 0-BOSQICH: Kompyuter va Tizim Arxitekturasi (Zero Baseline)
 - [x] Kompyuter apparat ta'minoti (Hardware): CPU, RAM, Disk (HDD vs SSD vs NVMe) o‘zaro qanday ma'lumot almashadi.
 - [x] Xotira ierarxiyasi (Registers ➔ L1/L2/L3 Cache ➔ RAM ➔ Disk) va ularning tezlik farqi.
@@ -84,6 +107,19 @@
   - [x] `rm -rf /` nega xavfli va nima sababdan himoyalanganligi
   - [x] `file filename` — Faylning haqiqiy turini (MIME type / binar yoki matn) aniqlash
   - [x] `stat filename` — Faylning batafsil metama'lumotlarini ko‘rish
+  - [x] `ln target linkname` — Hard Link (qattiq bog‘lama) yaratish
+  - [x] `ln -s /path/to/target linkname` — Soft/Symbolic Link (simvolik bog‘lama / shortcut) yaratish
+  - [x] `ln -sf` — Mavjud linkni so‘ramasdan majburiy almashtirish (force)
+  - [x] `readlink linkname` yoki `readlink -f linkname` — Simvolik havola qaysi manzilga ko‘rsatayotganini aniqlash
+- [x] Fayllar va Dasturlarni qidirish (Search & Discovery):
+  - [x] `find /path -name "*.log"` — Nom bo‘yicha fayllarni qidirish
+  - [x] `find /path -type f -size +100M` — Hajmi 100MB dan katta bo‘lgan og‘ir fayllarni topish
+  - [x] `find /path -mtime +7` — 7 kundan oldin o‘zgartirilgan eski fayllarni topish
+  - [x] `find /path -perm -4000` — SUID ruxsati o‘rnatilgan fayllarni xavfsizlik auditi uchun topish
+  - [x] `find /path -name "*.tmp" -exec rm -f {} \;` — Topilgan fayllar ustida buyruq bajarish (`-exec` va `-delete`)
+  - [x] `which command` — Ijro etiluvchi binar dasturning `$PATH` dagi joylashuvini topish
+  - [x] `whereis command` — Dastur binari, man qo‘llanmasi va manba kodini topish
+  - [x] `type command` — Buyruq turini aniqlash (alias, shell builtin, funksiya yoki tashqi binar)
 
 ---
 
@@ -157,21 +193,21 @@
 ---
 
 ## 4-BOSQICH: Foydalanuvchilar, Guruhlar va Ruxsatlar (Security & Permissions)
-- [ ] Foydalanuvchilar (Users):
-  - [ ] Linuxda foydalanuvchilar turlari: `root` (UID 0), tizim foydalanuvchilari (UID 1-999), oddiy foydalanuvchilar (UID 1000+)
+- [x] Foydalanuvchilar (Users):
+  - [x] Linuxda foydalanuvchilar turlari: `root` (UID 0), tizim foydalanuvchilari (UID 1-999), oddiy foydalanuvchilar (UID 1000+)
   - [x] `/etc/passwd` fayli strukturasi (7 ta maydonning har birining ma'nosi)
-  - [ ] `/etc/shadow` fayli va parollarni xeshlash (sha512, bcrypt)
+  - [x] `/etc/shadow` fayli va parollarni xeshlash (sha512, bcrypt)
   - [x] `id` — Joriy foydalanuvchining UID va GID raqamlarini ko‘rish
   - [x] `whoami` — Joriy foydalanuvchi nomini bilish
   - [x] `useradd -m -s /bin/bash username` — Yangi foydalanuvchi yaratish
   - [x] `passwd username` — Foydalanuvchi parolini o‘zgartirish
   - [x] `usermod -aG groupname username` — Foydalanuvchini qo‘shimcha guruhga qo‘shish
   - [x] `userdel -r username` — Foydalanuvchini barcha fayllari bilan o‘chirish
-- [ ] Guruhlar (Groups):
-  - [ ] Guruh nima uchun kerak (resurslarga umumiy kirish huquqi)
-  - [ ] `/etc/group` fayli strukturasi
-  - [ ] `groupadd groupname` va `groupdel groupname`
-  - [ ] Primary Group (Asosiy guruh) va Secondary Groups (Qo‘shimcha guruhlar) farqi
+- [x] Guruhlar (Groups):
+  - [x] Guruh nima uchun kerak (resurslarga umumiy kirish huquqi)
+  - [x] `/etc/group` fayli strukturasi
+  - [x] `groupadd groupname` va `groupdel groupname`
+  - [x] Primary Group (Asosiy guruh) va Secondary Groups (Qo‘shimcha guruhlar) farqi
 - [x] Fayl Ruxsatlari (Permissions):
   - [x] Ruxsatlar matritsasi: `User` (u), `Group` (g), `Others` (o)
   - [x] Ruxsat turlari:
@@ -179,7 +215,7 @@
     - [x] `w` (Write) = 2
     - [x] `x` (Execute) = 1
     - [x] `-` (None) = 0
-  - [ ] Ruxsatlarning fayl va papkalarda farq qilishi:
+  - [x] Ruxsatlarning fayl va papkalarda farq qilishi:
     - [x] Papkada `r` nima qiladi (fayllar ro‘yxatini ko‘rish)
     - [x] Papkada `w` nima qiladi (fayl yaratish/o‘chirish)
     - [x] Papkada `x` nima qiladi (papkaning ichiga `cd` qilib kirish)
@@ -191,111 +227,137 @@
   - [x] `chown` va `chgrp`:
     - [x] `chown user:group file` — Egasi va guruhini o‘zgartirish
     - [x] `chown -R user:group directory` — Rekursiv o‘zgartirish
-- [ ] Maxsus ruxsatlar (Special Permissions):
+- [x] Maxsus ruxsatlar (Special Permissions):
   - [x] `umask` nima (standart ruxsatlarni hisoblash: 777 - umask yoki 666 - umask)
-  - [ ] **SUID (Set User ID — 4000):** Oddiy foydalanuvchi dasturni fayl egasi (root) huquqi bilan yurgizishi (`/usr/bin/passwd` misolida)
-  - [ ] **SGID (Set Group ID — 2000):** Papkada yaratilgan barcha yangi fayllar papka guruhini meros qilib olishi
+  - [x] **SUID (Set User ID — 4000):** Oddiy foydalanuvchi dasturni fayl egasi (root) huquqi bilan yurgizishi (`/usr/bin/passwd` misolida)
+  - [x] **SGID (Set Group ID — 2000):** Papkada yaratilgan barcha yangi fayllar papka guruhini meros qilib olishi
   - [x] **Sticky Bit (1000):** Faqat fayl egasigina o‘z faylini o‘chira olishi (`/tmp` papkasi misolida)
-- [ ] Privilegiya boshqaruvi:
+- [x] Privilegiya boshqaruvi:
   - [x] `sudo` mexanizmi va xavfsizligi
-  - [ ] `visudo` orqali `/etc/sudoers` faylini xatosiz tahrirlash
-  - [ ] `/etc/sudoers.d/` katalogi va parolsiz sudo huquqini sozlash (`NOPASSWD`)
+  - [x] `visudo` orqali `/etc/sudoers` faylini xatosiz tahrirlash
+  - [x] `/etc/sudoers.d/` katalogi va parolsiz sudo huquqini sozlash (`NOPASSWD`)
   - [x] `su - username` (login shell) va `su username` (non-login shell) farqi
+- [x] Kengaytirilgan Ruxsatlar (POSIX ACL — Access Control Lists):
+  - [x] `getfacl filename` — Faylning kengaytirilgan ACL ruxsatlar ro‘yxatini ko‘rish
+  - [x] `setfacl -m u:username:rwx filename` — Standart guruhdan tashqari alohida foydalanuvchiga huquq berish
+  - [x] `setfacl -m g:groupname:rx filename` — Alohida guruhga maxsus huquq berish
+  - [x] `setfacl -x u:username filename` — Belgilangan ACL qoidasini o‘chirish
+  - [x] `setfacl -b filename` — Barcha qo‘shimcha ACL ruxsatlarini tozalash
+  - [x] `setfacl -d -m u::rwx,g::rx,o::r directory` — Papkada yangi yaratiladigan fayllar uchun Default ACL merosini belgilash
+- [x] Fayl Atributlari (File Attributes — Xavfsizlik va Immutability):
+  - [x] `lsattr filename` — Maxsus fayl atributlarini ko‘rish
+  - [x] `chattr +i filename` — Faylni o‘zgarmas (immutable) qilish (hatto `root` ham o‘chirolmaydi va o‘zgartirolmaydi)
+  - [x] `chattr -i filename` — Immutable qulfini yechish
+  - [x] `chattr +a filename` — Faqat oxiriga ma'lumot qo‘shiladigan (append-only) qilish (loglar soxtalashtirilishining oldini olish)
 
 ---
 
 ## 5-BOSQICH: Jarayonlar (Processes) va Tizim Monitoringi
-- [ ] Jarayon (Process) tushunchasi:
-  - [ ] Jarayon nima va uning hayot sikli (Fork, Exec, Wait, Exit)
-  - [ ] `PID` (Process ID) va `PPID` (Parent Process ID)
+- [x] Jarayon (Process) tushunchasi:
+  - [x] Jarayon nima va uning hayot sikli (Fork, Exec, Wait, Exit)
+  - [x] `PID` (Process ID) va `PPID` (Parent Process ID)
   - [x] Zombi jarayonlar (Zombie processes) va Yetim jarayonlar (Orphan processes) nima
-  - [ ] `/proc` katalogi ichida har bir jarayon ma'lumotlarini o‘rganish (`/proc/$PID/status`, `/proc/$PID/cmdline`)
-- [ ] Jarayonlarni ko‘rish va tahlil qilish:
+  - [x] `/proc` katalogi ichida har bir jarayon ma'lumotlarini o‘rganish (`/proc/$PID/status`, `/proc/$PID/cmdline`)
+- [x] Jarayonlarni ko‘rish va tahlil qilish:
   - [x] `ps aux` — Barcha foydalanuvchilarning barcha jarayonlarini ko‘rish
-  - [ ] `ps -ef` — Standart formatda ko‘rish
+  - [x] `ps -ef` — Standart formatda ko‘rish
   - [x] `pstree` — Jarayonlar daraxtini vizual ko‘rish
   - [x] `pgrep process_name` — Nom bo‘yicha PID topish
-  - [ ] `pidof process_name`
+  - [x] `pidof process_name`
   - [x] `top` buyrug‘i interfeysi va metrikalari
   - [x] `htop` — Qulay va rangli jarayonlar menejeri
-- [ ] Signallar (Signals) va jarayonlarni to‘xtatish:
-  - [ ] Linux signallari nima va ular jarayonga qanday yetkaziladi
+- [x] Signallar (Signals) va jarayonlarni to‘xtatish:
+  - [x] Linux signallari nima va ular jarayonga qanday yetkaziladi
   - [x] `SIGTERM` (Signal 15) — Madaniyatli to‘xtatish (Graceful shutdown)
   - [x] `SIGKILL` (Signal 9) — Majburiy va darhol o‘ldirish (resurslarni tozalashga ulgurmaydi)
-  - [ ] `SIGHUP` (Signal 1) — Konfiguratsiyani qayta yuklash (Reload)
-  - [ ] `SIGINT` (Signal 2) — Terminaldan uzish (`Ctrl + C`)
-  - [ ] `SIGSTOP` (Signal 19) — Jarayonni vaqtincha to‘xtatib turish (`Ctrl + Z`)
+  - [x] `SIGHUP` (Signal 1) — Konfiguratsiyani qayta yuklash (Reload)
+  - [x] `SIGINT` (Signal 2) — Terminaldan uzish (`Ctrl + C`)
+  - [x] `SIGSTOP` (Signal 19) — Jarayonni vaqtincha to‘xtatib turish (`Ctrl + Z`)
   - [x] `kill -15 PID` va `kill -9 PID`
-  - [ ] `pkill process_name` va `killall process_name`
-- [ ] Job Control (Terminalda vazifalarni boshqarish):
-  - [ ] `&` belgisi orqali buyruqni orqa fonda (background) yurgizish
-  - [ ] `jobs` — Fondagi vazifalar ro‘yxatini ko‘rish
+  - [x] `pkill process_name` va `killall process_name`
+- [x] Job Control (Terminalda vazifalarni boshqarish):
+  - [x] `&` belgisi orqali buyruqni orqa fonda (background) yurgizish
+  - [x] `jobs` — Fondagi vazifalar ro‘yxatini ko‘rish
   - [x] `fg %1` — Vazifani old fonga (foreground) qaytarish
   - [x] `bg %1` — To‘xtab turgan vazifani fonda davom ettirish
-  - [ ] `nohup command &` — Terminal yopilsa ham jarayon o‘lmasligini ta'minlash
-  - [ ] `disown` — Jarayonni terminal nazoratidan chiqarish
-- [ ] Tizim resurslari va yuki (Load Average):
+  - [x] `nohup command &` — Terminal yopilsa ham jarayon o‘lmasligini ta'minlash
+  - [x] `disown` — Jarayonni terminal nazoratidan chiqarish
+- [x] Tizim resurslari va yuki (Load Average):
   - [x] `uptime` — Tizim qancha vaqtdan beri ishlayotganini ko‘rish
-  - [ ] Load Average nima (1 daqiqa, 5 daqiqa, 15 daqiqalik o‘rtacha yuk)
-  - [ ] CPU Core soni va Load Average nisbati (tizim tiqilinchini aniqlash)
+  - [x] Load Average nima (1 daqiqa, 5 daqiqa, 15 daqiqalik o‘rtacha yuk)
+  - [x] CPU Core soni va Load Average nisbati (tizim tiqilinchini aniqlash)
   - [x] `free -m` va `free -h` — Operativ xotira (RAM) va Swap holati
-  - [ ] Swap xotira nima va OOM Killer (Out Of Memory Killer) qanday ishlaydi
-  - [ ] `dmesg -T | grep -i oom` — OOM Killer xatolarini logdan topish
-  - [ ] `vmstat 1 5` — Virtual xotira va CPU statistikasini soniyama-soniya ko‘rish
-  - [ ] `iostat -xz 1` — Disk I/O tezligi va tiqilinchini tekshirish
+  - [x] Swap xotira nima va OOM Killer (Out Of Memory Killer) qanday ishlaydi
+  - [x] `dmesg -T | grep -i oom` — OOM Killer xatolarini logdan topish
+  - [x] `vmstat 1 5` — Virtual xotira va CPU statistikasini soniyama-soniya ko‘rish
+  - [x] `iostat -xz 1` — Disk I/O tezligi va tiqilinchini tekshirish
+- [x] Ochiq Fayllar va Soketlar tahlili (`lsof`):
+  - [x] `lsof -i :port` — Portni qaysi dastur/jarayon band qilib turganini aniqlash
+  - [x] `lsof -p PID` — Jarayon tomonidan ochiq ushlab turilgan fayllar va kutubxonalar ro‘yxati
+  - [x] `lsof -u username` — Foydalanuvchining ochiq fayllari
+- [x] Jarayonlar Prioriteti (CPU Scheduling):
+  - [x] `nice -n 10 command` — Yangi jarayonni pastroq prioritet bilan yurgizish (-20 eng yuqori, 19 eng past)
+  - [x] `renice -n -5 -p PID` — Ishlab turgan jarayonning prioritetini o‘zgartirish
 
 ---
 
 ## 6-BOSQICH: Disk, Fayl Tizimi va Saqlash (Storage & Filesystems)
-- [ ] Blokli qurilmalar (Block Devices):
+- [x] Blokli qurilmalar (Block Devices):
   - [x] `/dev/sdX` (SATA/SCSI disklari) va `/dev/nvmeXnY` (NVMe disklari) nomlanishi
-  - [ ] MBR (Master Boot Record) va GPT (GUID Partition Table) farqlari
+  - [x] MBR (Master Boot Record) va GPT (GUID Partition Table) farqlari
   - [x] `lsblk` — Blokli qurilmalar daraxtini ko‘rish
-  - [ ] `fdisk -l` — Disk bo‘limlari (partitions) ro‘yxatini ko‘rish
-  - [ ] `blkid` — Disk bo‘limlarining UUID (Unique ID) raqamlarini ko‘rish
-- [ ] Fayl tizimlari (Filesystems):
+  - [x] `fdisk -l` — Disk bo‘limlari (partitions) ro‘yxatini ko‘rish
+  - [x] `blkid` — Disk bo‘limlarining UUID (Unique ID) raqamlarini ko‘rish
+- [x] Fayl tizimlari (Filesystems):
   - [x] Fayl tizimi nima (ext4, xfs, btrfs, zfs)
   - [x] `mkfs.ext4 /dev/sdb1` — Bo‘limni formatlash
-  - [ ] Inode nima (fayl nomi, ruxsati, hajmi va ma'lumot bloklariga ko‘rsatkich)
+  - [x] Inode nima (fayl nomi, ruxsati, hajmi va ma'lumot bloklariga ko‘rsatkich)
   - [x] Diskda joy bo‘la turib, nima sababdan fayl yaratib bo‘lmasligi (`df -i` inode tugashi)
-- [ ] Diskdan foydalanishni tahlil qilish:
+- [x] Diskdan foydalanishni tahlil qilish:
   - [x] `df -h` — Disk bo‘limlarining bandligini odam tushunadigan formatda ko‘rish
-  - [ ] `df -i` — Inode'lar bandligini tekshirish
+  - [x] `df -i` — Inode'lar bandligini tekshirish
   - [x] `du -sh folder/` — Papkaning umumiy diskdagi hajmini hisoblash
-  - [ ] `du -ah --max-depth=1 /var | sort -hr | head -n 10` — Diskni to‘ldirgan eng katta 10 ta papkani topish
+  - [x] `du -ah --max-depth=1 /var | sort -hr | head -n 10` — Diskni to‘ldirgan eng katta 10 ta papkani topish
   - [x] `ncdu` — Diskni vizual tozalash vositasi
-- [ ] Montirovka qilish (Mounting):
-  - [ ] `mount /dev/sdb1 /mnt` — Diskni katalogga ulash
+- [x] Montirovka qilish (Mounting):
+  - [x] `mount /dev/sdb1 /mnt` — Diskni katalogga ulash
   - [x] `umount /mnt` — Diskni uzish
-  - [ ] `lsof +D /mnt` yoki `fuser -m /mnt` — "Target is busy" xatosida diskni qaysi jarayon ushlab turganini topish
-  - [ ] `/etc/fstab` fayli strukturasi (6 ta maydon: Device, Mountpoint, Type, Options, Dump, Pass)
-  - [ ] Diskni UUID orqali `/etc/fstab` ga avtomat ulanadigan qilib kiritish
-  - [ ] `mount -a` — `/etc/fstab` ni xatosiz qayta tekshirib ulash
-- [ ] Bog‘lamalar (Links):
-  - [ ] Hard Link (Qattiq bog‘lama) nima: bitta inodega bir nechta ism berish (`ln file link`)
+  - [x] `lsof +D /mnt` yoki `fuser -m /mnt` — "Target is busy" xatosida diskni qaysi jarayon ushlab turganini topish
+  - [x] `/etc/fstab` fayli strukturasi (6 ta maydon: Device, Mountpoint, Type, Options, Dump, Pass)
+  - [x] Diskni UUID orqali `/etc/fstab` ga avtomat ulanadigan qilib kiritish
+  - [x] `mount -a` — `/etc/fstab` ni xatosiz qayta tekshirib ulash
+- [x] Bog‘lamalar (Links):
+  - [x] Hard Link (Qattiq bog‘lama) nima: bitta inodega bir nechta ism berish (`ln file link`)
   - [x] Soft/Symbolic Link (Simvolik bog‘lama / Shortcut) nima (`ln -s /path/to/target linkname`)
-  - [ ] Hard link va Soft link farqlari (turli disklarda ishlashi, original o‘chganda nima bo‘lishi)
-  - [ ] "Broken symlink" (singan simvolik havola) nima va uni qanday aniqlash
+  - [x] Hard link va Soft link farqlari (turli disklarda ishlashi, original o‘chganda nima bo‘lishi)
+  - [x] "Broken symlink" (singan simvolik havola) nima va uni qanday aniqlash
+- [x] Swap (Virtual Xotira) yaratish va boshqarish (Cloud / EC2 uchun zarur):
+  - [x] `fallocate -l 2G /swapfile` — 2GB swap fayl ajratish
+  - [x] `chmod 600 /swapfile` — Swap xavfsizligini ta'minlash (faqat root)
+  - [x] `mkswap /swapfile` — Faylni swap formatiga keltirish
+  - [x] `swapon /swapfile` va `swapoff /swapfile` — Swapni yoqish va o‘chirish
+  - [x] Swapni `/etc/fstab` ga doimiy kiritish
+  - [x] `sysctl vm.swappiness=10` — RAM tugamasdan turib swapga murojaat qilishni cheklash
 
 ---
 
 ## 7-BOSQICH: Paketlar Boshqaruvi va Arxivlash
-- [ ] Linux Paket Menejerlari:
-  - [ ] Debian/Ubuntu oilasi: `apt`, `dpkg`
-  - [ ] RHEL/CentOS/Fedora oilasi: `dnf`, `yum`, `rpm`
-  - [ ] Arch Linux oilasi: `pacman`
+- [x] Linux Paket Menejerlari:
+  - [x] Debian/Ubuntu oilasi: `apt`, `dpkg`
+  - [x] RHEL/CentOS/Fedora oilasi: `dnf`, `yum`, `rpm`
+  - [x] Arch Linux oilasi: `pacman`
   - [x] Paket keshini yangilash (`apt update` vs `apt upgrade`)
-  - [ ] Paketlarni o‘rnatish, o‘chirish va tozalash (`apt install`, `apt remove`, `apt purge`, `apt autoremove`)
-  - [ ] Repozitoriylar nima va ular qayerda saqlanadi (`/etc/apt/sources.list`, `/etc/apt/sources.list.d/`)
-- [ ] Arxivlash va Siqish (Archiving & Compression):
-  - [ ] Arxivlash (`tar`) va Siqish (`gzip`, `bzip2`, `xz`) o‘rtasidagi farq
-  - [ ] `tar -cvf archive.tar folder/` — Arxiv yaratish (Create, Verbose, File)
-  - [ ] `tar -xvf archive.tar` — Arxivni ochish (Extract)
-  - [ ] `tar -czvf archive.tar.gz folder/` — Gzip bilan siqilgan arxiv yaratish
-  - [ ] `tar -xzvf archive.tar.gz` — Gzip arxivini ochish
-  - [ ] `tar -tf archive.tar` — Arxivni ochmasdan ichidagi fayllarni ko‘rish
-  - [ ] `gzip file` va `gunzip file.gz`
-  - [ ] `zip -r archive.zip folder/` va `unzip archive.zip`
+  - [x] Paketlarni o‘rnatish, o‘chirish va tozalash (`apt install`, `apt remove`, `apt purge`, `apt autoremove`)
+  - [x] Repozitoriylar nima va ular qayerda saqlanadi (`/etc/apt/sources.list`, `/etc/apt/sources.list.d/`)
+- [x] Arxivlash va Siqish (Archiving & Compression):
+  - [x] Arxivlash (`tar`) va Siqish (`gzip`, `bzip2`, `xz`) o‘rtasidagi farq
+  - [x] `tar -cvf archive.tar folder/` — Arxiv yaratish (Create, Verbose, File)
+  - [x] `tar -xvf archive.tar` — Arxivni ochish (Extract)
+  - [x] `tar -czvf archive.tar.gz folder/` — Gzip bilan siqilgan arxiv yaratish
+  - [x] `tar -xzvf archive.tar.gz` — Gzip arxivini ochish
+  - [x] `tar -tf archive.tar` — Arxivni ochmasdan ichidagi fayllarni ko‘rish
+  - [x] `gzip file` va `gunzip file.gz`
+  - [x] `zip -r archive.zip folder/` va `unzip archive.zip`
 
 ---
 
@@ -389,18 +451,18 @@
     - [x] `5432` — PostgreSQL
     - [x] `6379` — Redis
     - [x] `27017` — MongoDB
-- [ ] Asosiy tarmoq xizmatlari:
+- [x] Asosiy tarmoq xizmatlari:
   - [x] **DNS (Domain Name System):**
     - [x] Domenni IP ga aylantirish ierarxiyasi (Root serverlar ➔ TLD ➔ Authoritative DNS)
-    - [ ] DNS Yozuv turlari: `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `PTR`, `NS`, `SOA`
-    - [ ] DNS TTL (Time To Live) va kesh tushunchasi
+    - [x] DNS Yozuv turlari: `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `PTR`, `NS`, `SOA`
+    - [x] DNS TTL (Time To Live) va kesh tushunchasi
     - [x] `/etc/hosts` fayli (lokal DNSOverride)
     - [x] `/etc/resolv.conf` fayli (Nameserverlarni ko‘rsatish)
   - [x] **NAT (Network Address Translation):**
-    - [ ] SNAT (Source NAT) va DNAT (Destination NAT) / Port Forwarding
+    - [x] SNAT (Source NAT) va DNAT (Destination NAT) / Port Forwarding
     - [x] Qanday qilib butun ofis bitta Public IP orqali internetga chiqadi
   - [x] **DHCP (Dynamic Host Configuration Protocol):**
-    - [ ] DORA jarayoni (Discover, Offer, Request, Acknowledge)
+    - [x] DORA jarayoni (Discover, Offer, Request, Acknowledge)
 
 ---
 
