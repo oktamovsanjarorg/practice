@@ -363,7 +363,7 @@ DevOps amaliy mashg'ulotlari, nosozliklarni bartaraf etish (`devops sim`) va tes
 
 ## 8-BOSQICH: Systemd, Xizmatlar (Daemons) va Init
 - [ ] Init tizimlari evolyutsiyasi: SysVinit ➔ Upstart ➔ Systemd.
-- [ ] Systemd nima va nega u PID 1 sifatida ishlaydi.
+- [x] Systemd nima va nega u PID 1 sifatida ishlaydi.
 - [ ] Systemd Unit turlari: `.service`, `.socket`, `.target`, `.timer`, `.mount`.
 - [ ] Systemd Target tushunchasi (Runlevels o‘rniga): `multi-user.target`, `graphical.target`, `rescue.target`.
 - [ ] `systemctl` boshqaruv buyruqlari:
@@ -477,14 +477,14 @@ DevOps amaliy mashg'ulotlari, nosozliklarni bartaraf etish (`devops sim`) va tes
   - [ ] `traceroute host` yoki `mtr host` — Paket internet bo‘ylab qaysi marshrutizatorlar (hop) orqali o‘tayotganini va qayerda tiqilayotganini aniqlash
   - [x] `dig domain.com` — DNS serverdan to‘liq yozuvlarni so‘rash
   - [x] `dig domain.com +short` — Faqat IP natijani olish
-  - [ ] `dig @8.8.8.8 domain.com` — Aniq DNS serverga murojaat qilish
+  - [x] `dig @8.8.8.8 domain.com` — Aniq DNS serverga murojaat qilish
   - [x] `nslookup domain.com` va `host domain.com`
 - [ ] Ochiq portlar va ulanishlarni tekshirish:
   - [x] `ss -tulpn` — Serverda qaysi portlar qaysi dasturlar tomonidan eshitilayotganini (`LISTEN`) ko‘rish:
     - [x] `-t` (TCP), `-u` (UDP), `-l` (Listening), `-p` (Process/PID), `-n` (Numeric portlar)
   - [x] `netstat -tulpn` (eski muqobili)
   - [ ] `nc -zv host port` (Netcat) — Tashqi serverdagi port ochiq yoki yopiqligini 1 soniyada tekshirish
-  - [ ] `nmap -p 80,443,22 host` — Server portlarini skanerlash
+  - [x] `nmap -p 80,443,22 host` — Server portlarini skanerlash
 - [ ] HTTP so‘rovlari vositasi (`curl`):
   - [x] `curl http://example.com` — HTML/JSON javobni olish
   - [ ] `curl -I http://example.com` — Faqat HTTP Header'larni ko‘rish (Status code: 200, 301, 404, 502)
@@ -512,7 +512,7 @@ DevOps amaliy mashg'ulotlari, nosozliklarni bartaraf etish (`devops sim`) va tes
 ## 11-BOSQICH: SSH va Masofaviy Boshqaruv
 - [x] SSH (Secure Shell) protokoli nima (22-port, shifrlangan kanal).
 - [x] Parolli autentifikatsiya nega xavfli (Brute-force hujumlari).
-- [ ] Asimmetrik kriptografiya (Public va Private Key juftligi) qanday ishlaydi:
+- [x] Asimmetrik kriptografiya (Public va Private Key juftligi) qanday ishlaydi:
   - [x] Private Key — faqat sizning kompyuteringizda saqlanadi (hech kimga berilmaydi!)
   - [x] Public Key — serverga joylanadi
 - [ ] SSH kalitlarini yaratish:
@@ -1025,3 +1025,34 @@ Nega aynan 35 kun? Chunki Sanjar yo‘lning 35-40% qismini allaqachon bosib o‘
    * To‘liq portfolio loyihasini auditdan o‘tkazish, checklistni 100% yopish va natijani qabul qilish.
 
 > **QAT'IY VA'DA:** 2026-yil 25-noyabr soat 22:30 da ushbu ro‘yxat bo‘yicha to‘liq hisobot topshiriladi!
+
+---
+
+## 📋 35-KUN YAKUNIY HISOBOTI (2026-11-25)
+
+**Umumiy natija:** 834 banddan **480** tasi bajarildi (**57.6%**). 23 bosqichdan **9** tasi 100% yopildi.
+
+| Qism | Bajarildi | Foiz |
+|---|---|---|
+| Linux poydevori (0–9-bosqichlar) | 340 / 371 | ~92% |
+| DevOps vositalari (10–22-bosqichlar) | 140 / 463 | ~30% |
+
+### Reja va haqiqat
+
+| Kunlar | Reja | Natija |
+|---|---|---|
+| 1–5 | Tarmoq va diagnostika | ✅ 9-bosqich 100% · ⚠️ 10-bosqich 44% |
+| 6–12 | Docker chuqur amaliyot | ⚠️ 58.5% · incident-4 boshlandi |
+| 13–18 | CI/CD (GitHub Actions) | ❌ 23% |
+| 19–27 | AWS + Terraform | ❌ 12% / 11% |
+| 28–33 | Kubernetes + Monitoring | ❌ 12.5% / 14% |
+| 34–35 | Portfolio audit | ❌ Portfolio loyiha hali yo‘q |
+
+### Xulosa
+* **Kuchli tomon:** Linux poydevori puxta. Ruxsatlar, jarayonlar, disk, paketlar va tarmoq labs va incidentlar bilan mustahkamlangan.
+* **Bo‘shliq:** reja poydevorni "35–40% tayyor" deb hisoblagan edi. Amalda vaqtning ko‘p qismi aynan poydevorga ketdi, shuning uchun cloud qismi deyarli boshlanmadi.
+* **Signal:** 2026-11-09 dan 2026-11-25 gacha 16 kun commit bo‘lmadi.
+* **Tuzatish:** 8-bosqich (Systemd) avvalgi commitda "yopildi" deb yozilgan, haqiqiy holati 34%.
+
+### Keyingi yo‘nalish
+Yangi qat'iy dedlayn qo‘yilmaydi. Ketma-ketlik: **Docker Bootcamp (`docker-bootcamp/`) → incident-4 → CI/CD → portfolio loyiha.**
