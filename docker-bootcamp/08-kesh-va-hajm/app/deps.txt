@@ -1,0 +1,3 @@
+# Kutubxonalar ro'yxati (requirements.txt / package.json ning o'rnida)
+libfoo==1.4.2
+libbar==2.0.1

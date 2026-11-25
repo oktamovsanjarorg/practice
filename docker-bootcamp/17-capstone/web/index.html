@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uz">
+<head><meta charset="utf-8"><title>Notes</title></head>
+<body>
+  <h1>BOOTCAMP-17 · Notes</h1>
+  <form id="f"><input id="t" placeholder="Eslatma..."><button>Saqlash</button></form>
+  <ul id="l"></ul>
+  <script>
+    async function load() {
+      const r = await fetch('/api/notes'); const d = await r.json();
+      document.getElementById('l').innerHTML = d.notes.map(n => `<li>${n.text}</li>`).join('');
+    }
+    document.getElementById('f').onsubmit = async e => {
+      e.preventDefault();
+      await fetch('/api/notes?text=' + encodeURIComponent(document.getElementById('t').value), {method: 'POST'});
+      document.getElementById('t').value = ''; load();
+    };
+    load();
+  </script>
+</body>
+</html>

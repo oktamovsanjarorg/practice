@@ -1,0 +1,5 @@
+FROM alpine:3.20
+WORKDIR /app
+COPY . .
+RUN ./install-deps.sh
+CMD ["./main.sh"]

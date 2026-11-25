@@ -1,0 +1,5 @@
+FROM alpine:3.20
+RUN mkdir /data && dd if=/dev/urandom of=/tmp/dataset.bin bs=1M count=60
+RUN sha256sum /tmp/dataset.bin | cut -c1-16 > /data/result.txt
+RUN rm /tmp/dataset.bin
+CMD ["cat", "/data/result.txt"]

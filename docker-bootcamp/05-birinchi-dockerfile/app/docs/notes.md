@@ -1,0 +1,1 @@
+# Ichki hujjatlar. Imijga kirmasin.

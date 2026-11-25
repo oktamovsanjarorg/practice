@@ -1,0 +1,5 @@
+FROM python:3.12-alpine
+WORKDIR /app
+COPY worker.py .
+# Muammo shu qatorda:
+CMD echo "Ishga tushdi" && python worker.py --name dunyo
