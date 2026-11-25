@@ -1,0 +1,11 @@
+Dockerfile Keshlash (Caching) va Buyruqlar Tartibi
+
+1. Docker Keshlash (Caching) qanday ishlaydi?
+Docker har safar Dockerfile buyruqlarini bajarganda (build jarayonida), har bir buyruq uchun alohida o'zgarmas qatlam (layer) yaratadi va uni keshda saqlaydi. Agar keyingi build jarayonida Dockerfile buyrug'i va unga bog'liq fayllar o'zgarmagan bo'lsa, Docker uni qaytadan bajarmasdan to'g'ridan-to'g'ri keshdan (cached) oladi. Bu build vaqtini sezilarli darajada tejaydi.
+
+2. Nima uchun buyruqlar tartibi (order) o'ta muhim?
+Docker faylni yuqoridan pastga qarab bosqichma-bosqich o'qiydi. Agar bitta qatlam o'zgartirilsa (masalan, nusxalangan fayllar o'zgarishi natijasida), ushbu qatlam va undan keyingi barcha qatlamlarning kesh tizimi avtomatik ravishda buziladi (cache bust) va ular qaytadan quriladi.
+Shu sababli, eng yaxshi amaliyot (best practice):
+- Kamdan-kam o'zgaradigan buyruqlar (masalan: paketlar o'rnatish RUN apk add ..., ENV o'zgaruvchilari) yuqoriroqda joylashtiriladi.
+- Tez-tez o'zgaradigan buyruqlar (masalan: dastur kodi va fayllarni nusxalash COPY . .) iloji boricha eng pastda, CMD dan sal oldin joylashtiriladi.
+Bu tartib keshdan samarali foydalanishni va build jarayonining juda tez bajarilishini ta'minlaydi.

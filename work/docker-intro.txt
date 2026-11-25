@@ -1,0 +1,10 @@
+a) Docker 'hello-world'ni ishga tushirganda uni mahalliy kompyuterdan topa olmasa nima qildi?
+Javob: Mahalliy kompyuterda (local cache) ushbu tasvir (image) topilmaganda, Docker Engine avtomatik ravishda uni rasmiy registry bo'lmish Docker Hub'dan (hello-world:latest) yuklab oldi (pulled). Keyin yuklab olingan tasvir asosida yangi konteyner yaratib ishga tushirdi.
+
+b) Image (Tasvir) va Konteyner (Container) o'rtasidagi farq nima?
+Javob:
+- Image (Tasvir): Bu dastur kodi, kutubxonalar va barcha sozlamalarni o'z ichiga olgan, o'zgarmas (immutable) statik shablondir (klassga o'xshash).
+- Konteyner (Container): Ushbu tasvirning tezkor xotirada (RAM) ishga tushirilgan, izolyatsiya qilingan va jonli nusxasidir (obyektga o'xshash).
+
+c) Nega konteynerlar an'anaviy virtual mashinalarga qaraganda tezroq va yengilroq ishlaydi?
+Javob: Chunki an'anaviy virtual mashinalar (VM) har bir o'zining shaxsiy to'liq operatsion tizimini (Guest OS) va uning yadrosini (kernel) yuklaydi. Konteynerlar esa xost tizimining yadrosini (Host Kernel) to'g'ridan-to'g'ri ulashadi hamda faqat Linux yadrosi mexanizmlari (namespaces va cgroups) yordamida jarayon darajasida izolyatsiya qilinadi. Bu ularning hajmini keskin kichiklashtiradi (MB'larda) va tezkor (soniyalarda) ishga tushishini ta'minlaydi.

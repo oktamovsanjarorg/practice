@@ -1,0 +1,1 @@
+- [x]  tar -cvf archive.tar project_files/ deding lekin v bilan f flaglarni manosini aytmadingda bir flaglar bilan keltirib bersang hursand bulaman !  _(2026-11-04 20:44)_
